@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referat va Prezentatsiya Xizmati</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    text-align:center;
+    color:#222;
+    background: linear-gradient(135deg, #0d6efd, #00c6ff);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Background pattern */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 2px, transparent 2px);
+    background-size: 50px 50px;
+    z-index:-1;
+}
+
+header{
+    color:white;
+    padding:70px 20px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+
+    /* Yangi fon */
+    background: 
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1526378722484-bd91ca387e72?auto=format&fit=crop&w=1600&q=80");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+header h1{
+    font-size:45px;
+    margin:0;
+    text-shadow: 0px 0px 15px rgba(0,0,0,0.7);
+}
+
+header h2{
+    font-size:22px;
+    margin-top:10px;
+    font-weight:normal;
+    text-shadow: 0px 0px 12px rgba(0,0,0,0.7);
+}
+
+header p{
+    opacity:0.9;
+    text-shadow: 0px 0px 10px rgba(0,0,0,0.6);
+}
+
+section{
+    padding:30px 15px;
+}
+
+.box{
+    position: relative;
+    overflow: hidden;
+}
+
+.box::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(rgba(13,110,253,0.08) 2px, transparent 2px);
+    background-size: 40px 40px;
+    z-index:0;
+}
+
+.box *{
+    position:relative;
+    z-index:1;
+}
+.services{
+    display:flex;
+    flex-direction: column;
+    gap:15px;
+    margin-top:20px;
+}
+
+.service-card{
+    width:100%;
+    background: #f8f9fa;
+    padding:18px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.3s;
+    border:2px solid transparent;
+    text-align:left;
+}
+
+.service-card:hover{
+    background:white;
+    border:2px solid #0d6efd;
+    transform: translateY(-4px);
+}
+
+.service-card h3{
+    margin:0;
+    font-size:18px;
+}
+
+.details{
+    display:none;
+    margin-top:15px;
+    text-align:left;
+    padding:15px;
+    border-radius:12px;
+    background:#eef5ff;
+    font-size:15px;
+}
+
+textarea{
+    width:100%;
+    height:100px;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-top:10px;
+    resize:none;
+    font-size:14px;
+}
+
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#218838;
+    transform: scale(1.05);
+}
+
+footer{
+    background:#111;
+    color:white;
+    padding:18px;
+    margin-top:40px;
+    font-size:14px;
+}
+
+/* Mobile optimization */
+@media (max-width:600px){
+    header h1{
+        font-size:28px;
+    }
+    header h2{
+        font-size:18px;
+    }
+    button{
+        width:100%;
+        padding:14px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>FAXRIDDIN RAJAPOV</h1>
+    <h2>Referat va Prezentatsiya Tayyorlash</h2>
+    <p>Talabalar uchun tez va sifatli xizmat</p>
+</header>
+
+<section>
+
+<div class="box">
+    <h2>Bizning xizmatlar</h2>
+
+    <div class="services">
+
+        <div class="service-card" onclick="toggleDetails('ref')">
+            <h3>📄 Referat tayyorlash</h3>
+            <div class="details" id="ref">
+                <p><b>Referat xizmati:</b> Mavzu asosida sifatli va tartibli referat tayyorlab beramiz. Sizdan so'raladigan narsa Referat uchun kerakli informatsiyalar. Masalan: mavzu, reja va malumotlar. Agar istasangiz faqat mavzusini bering qolganini o'zimiz qilamiz.</p>
+                <p><b>Xizmat narxi:</b> Agar so'ralgan narsalarni taqdim qilsangiz xizmat narxi=10.000 yoki agar faqat mavzu bersangiz qolganini o'zimiz qilsak xizmat narxi=25.000</p>
+            </div>
+        </div>
+
+        <div class="service-card" onclick="toggleDetails('ppt')">
+            <h3>📊 PowerPoint prezentatsiya</h3>
+            <div class="details" id="ppt">
+                <p><b>Prezentatsiya xizmati:</b> Chiroyli dizaynli PowerPoint Slayd/Prezentatsiya tayyorlab beramiz. Sizdan so'raladigan narsa slayd/prezentatsiya uchun kerakli informatsiyalar. Agar istasangiz faqat mavzusini bering qolganini o'zimiz qilamiz.</p>
+                <p><b>Xizmat narxi:</b> Agar so'ralgan narsalarni taqdim qilsangiz xizmat narxi=15.000 yoki agar faqat mavzu bersangiz qolganini o'zimiz qilsak xizmat narxi=35.000</p>
+            </div>
+        </div>
+
+        <div class="service-card" onclick="toggleDetails('prog')">
+            <h3>💻 Dasturlash loyihalari</h3>
+            <div class="details" id="prog">
+                <p><b>Dasturlash xizmati:</b> Informatika va dasturlash fanlarida baho olishingiz uchun yoki hohlasangiz foydalanishingiz uchun bitta sahifali sayt yaratib beramiz. Sizdan so'raladigan narsa sayt uchun kerakli informatsiyalar(sayt uchun mavzudek).</p>
+                <p><b>Xizmat narxi:</b> Xizmat narxi berilgan buyurtmaga qarab aytiladi.</p>
+            </div>
+        </div>
+
+        <div class="service-card" onclick="toggleDetails('logo')">
+            <h3>🌇 Logotip va h.k lar</h3>
+            <div class="details" id="logo">
+                <p><b>Logo xizmati:</b> YouTube, Instagram va biznes uchun professional logo va banner tayyorlaymiz.</p>
+                <p><b>Xizmat narxi:</b> Xizmat narxi berilgan buyurtmaga qarab aytiladi.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="box">
+    <h2>Buyurtma berish</h2>
+    <p>Buyurtma berish uchun Telegram orqali yozing</p>
+
+    <a href="https://t.me/Faxriddin_Rajapov" target="_blank">
+        <button>Telegram orqali zakaz berish</button>
+    </a>
+</div>
+
+</section>
+
+<footer>
+    <p> Faxriddin Rajapov Referat Xizmati</p>
+</footer>
+
+<script>
+function toggleDetails(id){
+    let box = document.getElementById(id);
+
+    if(box.style.display === "block"){
+        box.style.display = "none";
+    } else {
+        box.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
